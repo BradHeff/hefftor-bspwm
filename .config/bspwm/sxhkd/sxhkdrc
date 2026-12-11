@@ -6,9 +6,9 @@
 # SUPER + FUNCTION KEYS
 #################################################################
 
-# Vivaldi
+# Web browser
 super + F1
-	brave
+	${BROWSER:-firefox}
 
 # Atom
 super + F2
@@ -32,7 +32,7 @@ super + F6
 
 #Virtualbox
 super + F7
-    hefftor-skelapp
+    hefftor-skel-gui
 
 #thunar
 super + F8
@@ -64,7 +64,7 @@ super + e
 
 #Browser
 super + w
-    brave
+    ${BROWSER:-firefox}
 
 #Conky-toggle
 super + c
@@ -187,7 +187,7 @@ ctrl + alt + e
 
 #Firefox
 ctrl + alt + f
-     brave
+     firefox
 
 #Nitrogen
 ctrl + alt + i
@@ -233,9 +233,9 @@ ctrl + alt + Return
 ctrl + alt + t
     urxvt
 
-#Vivaldi
+#Web browser
 ctrl + alt + v
-    brave
+    ${BROWSER:-firefox}
 
 #Xfce4-appfinder
 ctrl + alt + a
@@ -358,15 +358,15 @@ F12
 
 #Raises volume
 XF86AudioRaiseVolume
-    amixer set Master 10%+
+    pactl set-sink-volume @DEFAULT_SINK@ +10%
 
 #Lowers volume
 XF86AudioLowerVolume
-    amixer set Master 10%-
+    pactl set-sink-volume @DEFAULT_SINK@ -10%
 
 #Mute
 XF86AudioMute
-    amixer -D pulse set Master 1+ toggle
+    pactl set-sink-mute @DEFAULT_SINK@ toggle
 
 #Playerctl works for Pragha, Spotify and others
 #Delete the line for playerctl if you want to use mpc
@@ -395,11 +395,11 @@ XF86AudioStop
 
 #Brightness up
 XF86MonBrightnessUp
-    xbacklight -inc 10
+    brightnessctl set +10%
 
 #Brightness down
 XF86MonBrightnessDown
-    xbacklight -dec 10
+    brightnessctl set 10%-
 
 #########################
 #        POLYBAR        #

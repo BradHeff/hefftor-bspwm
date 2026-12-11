@@ -1,7 +1,8 @@
 #!/bin/bash
-if pgrep -x "compton" > /dev/null
+# Toggle the picom compositor (compton was renamed to picom)
+if pgrep -x "picom" > /dev/null
 then
-	killall compton
+	killall picom
 else
-	compton -b --config ~/.config/bspwm/compton.conf
+	picom -b --config ~/.config/bspwm/picom.conf
 fi

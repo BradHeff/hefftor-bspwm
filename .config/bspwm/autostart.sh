@@ -23,25 +23,30 @@ $HOME/.config/polybar/launch.sh &
 feh --bg-fill /usr/share/backgrounds/hefftorlinux_4k/stary-night.jpg &
 #feh --randomize --bg-fill ~/Képek/*
 #feh --randomize --bg-fill ~/Dropbox/Apps/Desktoppr/*
-wal -nRa 90 &
+command -v wal >/dev/null && wal -nRa 90 &
 
 xsetroot -cursor_name left_ptr &
 run sxhkd -c ~/.config/bspwm/sxhkd/sxhkdrc &
-dex $HOME/.config/autostart/hefftor-welcome-app.desktop
+[ -f $HOME/.config/autostart/hefftor-welcome-app.desktop ] && dex $HOME/.config/autostart/hefftor-welcome-app.desktop
 
 run conky -c ~/.conkyrc &
 # run conky -c ~/.conkyrc_helper &
-run glava &
+command -v glava >/dev/null && run glava &
 run mpd &
 # run variety &
 run nm-applet &
-run pamac-tray &
+command -v pamac-tray >/dev/null && run pamac-tray &
 run xfce4-power-manager &
 numlockx on &
-blueberry-tray &
+run blueman-applet &
 run dunst &
 run urxvt -name 'Scratchpad' -e ~/.local/bin/scratch &
-picom --config $HOME/.config/bspwm/picom.conf &
+# GLX leaves windows blank in VMs without 3D acceleration; use xrender there.
+if systemd-detect-virt --vm --quiet; then
+  picom --config $HOME/.config/bspwm/picom.conf --backend xrender &
+else
+  picom --config $HOME/.config/bspwm/picom.conf &
+fi
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 # /usr/lib/xfce4/notifyd/xfce4-notifyd &
 #nitrogen --restore &
