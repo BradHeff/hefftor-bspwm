@@ -41,7 +41,12 @@ numlockx on &
 run blueman-applet &
 run dunst &
 run urxvt -name 'Scratchpad' -e ~/.local/bin/scratch &
-picom --config $HOME/.config/bspwm/picom.conf &
+# GLX leaves windows blank in VMs without 3D acceleration; use xrender there.
+if systemd-detect-virt --vm --quiet; then
+  picom --config $HOME/.config/bspwm/picom.conf --backend xrender &
+else
+  picom --config $HOME/.config/bspwm/picom.conf &
+fi
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 # /usr/lib/xfce4/notifyd/xfce4-notifyd &
 #nitrogen --restore &
