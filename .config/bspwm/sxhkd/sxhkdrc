@@ -48,7 +48,7 @@ super + F10
 
 #Rofi Fullscreen
 super + F11
-    rofi -show run -fullscreen
+    rofi -show run -theme hefftor-fullscreen
 
 #Rofi
 super + F12
