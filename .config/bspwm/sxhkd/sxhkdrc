@@ -6,9 +6,9 @@
 # SUPER + FUNCTION KEYS
 #################################################################
 
-# Vivaldi
+# Web browser
 super + F1
-	brave
+	${BROWSER:-firefox}
 
 # Atom
 super + F2
@@ -64,7 +64,7 @@ super + e
 
 #Browser
 super + w
-    brave
+    ${BROWSER:-firefox}
 
 #Conky-toggle
 super + c
@@ -187,7 +187,7 @@ ctrl + alt + e
 
 #Firefox
 ctrl + alt + f
-     brave
+     firefox
 
 #Nitrogen
 ctrl + alt + i
@@ -233,9 +233,9 @@ ctrl + alt + Return
 ctrl + alt + t
     urxvt
 
-#Vivaldi
+#Web browser
 ctrl + alt + v
-    brave
+    ${BROWSER:-firefox}
 
 #Xfce4-appfinder
 ctrl + alt + a
