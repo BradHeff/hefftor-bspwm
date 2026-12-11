@@ -8,7 +8,7 @@
 
 # Web browser
 super + F1
-	${BROWSER:-firefox}
+	[ -n "$BROWSER" ] && $BROWSER || firefox
 
 # Atom
 super + F2
@@ -48,7 +48,7 @@ super + F10
 
 #Rofi Fullscreen
 super + F11
-    rofi -show run -fullscreen
+    rofi -show run -theme hefftor-fullscreen
 
 #Rofi
 super + F12
@@ -64,7 +64,7 @@ super + e
 
 #Browser
 super + w
-    ${BROWSER:-firefox}
+    [ -n "$BROWSER" ] && $BROWSER || firefox
 
 #Conky-toggle
 super + c
@@ -235,7 +235,7 @@ ctrl + alt + t
 
 #Web browser
 ctrl + alt + v
-    ${BROWSER:-firefox}
+    [ -n "$BROWSER" ] && $BROWSER || firefox
 
 #Xfce4-appfinder
 ctrl + alt + a

@@ -13,6 +13,9 @@ function run {
 #xrandr --output LVDS1 --mode 1366x768 --output DP3 --mode 1920x1080 --right-of LVDS1
 #xrandr --output HDMI2 --mode 1920x1080 --pos 1920x0 --rotate normal --output HDMI1 --primary --mode 1920x1080 --pos 0x0 --rotate normal --output VIRTUAL1 --off
 
+# Create ~/Documents, ~/Downloads, ~/Music etc. (and user-dirs.dirs) on first login
+command -v xdg-user-dirs-update >/dev/null && xdg-user-dirs-update
+
 $HOME/.config/polybar/launch.sh &
 
 #change your keyboard if you need it
@@ -48,6 +51,10 @@ else
   picom --config $HOME/.config/bspwm/picom.conf &
 fi
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+
+# Live ISO: don't blank the screen during a long install. Run after
+# xfce4-power-manager has started, since it turns DPMS back on.
+[ -d /run/archiso ] && (sleep 8; xset s off -dpms) &
 # /usr/lib/xfce4/notifyd/xfce4-notifyd &
 #nitrogen --restore &
 #run caffeine &
