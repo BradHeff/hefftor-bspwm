@@ -10,17 +10,17 @@
 super + F1
 	[ -n "$BROWSER" ] && $BROWSER || firefox
 
-# Atom
+# VS Code (optional)
 super + F2
-	code
+	~/.config/bspwm/scripts/run-or-notify code code
 
-#Inkscape
+#Inkscape (optional)
 super + F3
-    inkscape
+    ~/.config/bspwm/scripts/run-or-notify inkscape inkscape
 
-#Gimp
+#Gimp (optional)
 super + F4
-    gimp
+    ~/.config/bspwm/scripts/run-or-notify gimp gimp
 
 #Meld
 super + F5
@@ -30,7 +30,7 @@ super + F5
 super + F6
     vlc --video-on-top
 
-#Virtualbox
+#Hefftor Skel GUI
 super + F7
     hefftor-skel-gui
 
@@ -38,13 +38,13 @@ super + F7
 super + F8
     thunar
 
-#Evolution
+#Evolution (optional)
 super + F9
-    evolution
+    ~/.config/bspwm/scripts/run-or-notify evolution evolution
 
-#Spotify
+#Spotify (optional)
 super + F10
-    spotify
+    ~/.config/bspwm/scripts/run-or-notify spotify spotify
 
 #Rofi Fullscreen
 super + F11
@@ -58,9 +58,9 @@ super + F12
 # SUPER + ... KEYS
 #################################################################
 
-#Atom
+#VS Code (optional)
 super + e
-    code
+    ~/.config/bspwm/scripts/run-or-notify code code
 
 #Browser
 super + w
@@ -68,11 +68,11 @@ super + w
 
 #Conky-toggle
 super + c
-    conky-toggle
+    ~/.config/bspwm/scripts/conky-toggle
 
 #Htop
 super + h
-    urxvt 'htop task manager' -e htop
+    urxvt -title 'htop task manager' -e htop
 
 #hefflogout
 super + x
@@ -98,9 +98,9 @@ super + t
 super + v
     pavucontrol
 
-#Pragha
+#Pragha (optional)
 super + m
-    pragha
+    ~/.config/bspwm/scripts/run-or-notify pragha pragha
 
 #scratchpad
 super + d
@@ -158,17 +158,9 @@ super + shift + s
 # CONTROL + ALT KEYS
 #################################################################
 
-#conky-rotate
-ctrl + alt + Next
-     conky-rotate -n
-
-#conky-rotate
-ctrl + alt + Prior
-    conky-rotate -p
-
-#Atom
+#VS Code (optional)
 ctrl + alt + w
-     code
+     ~/.config/bspwm/scripts/run-or-notify code code
 #File-Manager
 ctrl + alt + b
      thunar
@@ -177,21 +169,21 @@ ctrl + alt + b
 ctrl + alt + c
      catfish
 
-#Chromium
+#Chromium (optional)
 ctrl + alt + g
-    chromium -no-default-browser-check
+    ~/.config/bspwm/scripts/run-or-notify chromium chromium -no-default-browser-check
 
-#Evolution
+#Evolution (optional)
 ctrl + alt + e
-     evolution
+     ~/.config/bspwm/scripts/run-or-notify evolution evolution
 
 #Firefox
 ctrl + alt + f
      firefox
 
-#Nitrogen
+#Wallpaper changer
 ctrl + alt + i
-     nitrogen
+     hefftor-twm-wallpaper-changer
 
 #slim-lock
 ctrl + alt + k
@@ -205,13 +197,13 @@ ctrl + alt + l
 super + k
     betterlockscreen -l dimblur
 
-#Pamac-manager
+#Pamac-manager (optional)
 ctrl + alt + p
-    pamac-manager
+    ~/.config/bspwm/scripts/run-or-notify pamac-aur pamac-manager
 
-#Xfce4-settings-manager
+#Xfce4-settings-manager (optional)
 ctrl + alt + m
-     xfce4-settings-manager
+     ~/.config/bspwm/scripts/run-or-notify xfce4-settings xfce4-settings-manager
 
 #Pulse Audio Control
 ctrl + alt + u
@@ -221,9 +213,9 @@ ctrl + alt + u
 ctrl + alt + r
   rofi-theme-selector
 
-#Spotify
+#Spotify (optional)
 ctrl + alt + s
-   spotify
+   ~/.config/bspwm/scripts/run-or-notify spotify spotify
 
 #urxvt
 ctrl + alt + Return

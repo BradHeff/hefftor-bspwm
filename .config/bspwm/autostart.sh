@@ -23,7 +23,13 @@ $HOME/.config/polybar/launch.sh &
 
 #Some ways to set your wallpaper besides variety or nitrogen
 #feh --bg-scale ~/.config/bspwm/wall.png &
-feh --bg-fill /usr/share/backgrounds/hefftorlinux_4k/stary-night.jpg &
+# Restore the wallpaper the user last set (feh and the TWM Wallpaper Changer
+# save it in ~/.fehbg); fall back to the HefftorLinux default.
+if [ -x "$HOME/.fehbg" ]; then
+  "$HOME/.fehbg" &
+else
+  feh --bg-fill /usr/share/backgrounds/hefftorlinux_4k/stary-night.jpg &
+fi
 #feh --randomize --bg-fill ~/Képek/*
 #feh --randomize --bg-fill ~/Dropbox/Apps/Desktoppr/*
 command -v wal >/dev/null && wal -nRa 90 &

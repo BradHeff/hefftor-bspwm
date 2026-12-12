@@ -1,0 +1,10 @@
+#!/bin/sh
+# run-or-notify <package> <command> [args...]
+# Start <command>, or say how to install it when it isn't installed, so a
+# keybinding for an optional app never fails silently.
+pkg=$1; shift
+if command -v "$1" >/dev/null 2>&1; then
+  exec "$@"
+fi
+notify-send -a sxhkd "$1 isn't installed" \
+  "Install it from the Welcome app or with: sudo pacman -S $pkg"
