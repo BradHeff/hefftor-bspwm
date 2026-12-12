@@ -83,6 +83,7 @@ bspc rule -a Hefftor_welcome_app state=floating
 bspc rule -a Hefftor_polybar_switcher.py state=floating
 
 bspc rule -a Hefftor_SkelApp.py state=floating
+bspc rule -a HSG.py state=floating
 
 bspc rule -a Hefftor-betterlockscreen-gui.py state=floating
 bspc rule -a Hefftor_betterlockscreen_gui state=floating
