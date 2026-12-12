@@ -51,8 +51,10 @@ run blueman-applet &
 run dunst &
 run urxvt -name 'Scratchpad' -e ~/.local/bin/scratch &
 # GLX leaves windows blank in VMs without 3D acceleration; use xrender there.
+# xrender's damage tracking misses updates in VMs (scrolling terminals turn
+# see-through until the next full redraw), so repaint the whole screen there.
 if systemd-detect-virt --vm --quiet; then
-  picom --config $HOME/.config/bspwm/picom.conf --backend xrender &
+  picom --config $HOME/.config/bspwm/picom.conf --backend xrender --no-use-damage &
 else
   picom --config $HOME/.config/bspwm/picom.conf &
 fi
