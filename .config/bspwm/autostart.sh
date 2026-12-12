@@ -25,8 +25,10 @@ $HOME/.config/polybar/launch.sh &
 #feh --bg-scale ~/.config/bspwm/wall.png &
 # Restore the wallpaper the user last set (feh and the TWM Wallpaper Changer
 # save it in ~/.fehbg); fall back to the HefftorLinux default.
-if [ -x "$HOME/.fehbg" ]; then
-  "$HOME/.fehbg" &
+# A broken ~/.fehbg (empty or zero-filled after a crash) leaves a black
+# desktop, so only trust it when it is a script that calls feh.
+if [ -x "$HOME/.fehbg" ] && grep -q 'feh' "$HOME/.fehbg" 2>/dev/null && "$HOME/.fehbg"; then
+  :
 else
   feh --bg-fill /usr/share/backgrounds/hefftorlinux_4k/stary-night.jpg &
 fi
@@ -51,8 +53,10 @@ run blueman-applet &
 run dunst &
 run urxvt -name 'Scratchpad' -e ~/.local/bin/scratch &
 # GLX leaves windows blank in VMs without 3D acceleration; use xrender there.
+# xrender's damage tracking misses updates in VMs (scrolling terminals turn
+# see-through until the next full redraw), so repaint the whole screen there.
 if systemd-detect-virt --vm --quiet; then
-  picom --config $HOME/.config/bspwm/picom.conf --backend xrender &
+  picom --config $HOME/.config/bspwm/picom.conf --backend xrender --no-use-damage &
 else
   picom --config $HOME/.config/bspwm/picom.conf &
 fi

@@ -4,8 +4,8 @@ if pgrep -x "picom" > /dev/null
 then
 	killall picom
 elif systemd-detect-virt --vm --quiet; then
-	# Same as autostart.sh: GLX leaves windows blank in VMs without 3D acceleration
-	picom -b --config ~/.config/bspwm/picom.conf --backend xrender
+	# Same as autostart.sh: xrender without damage tracking in VMs
+	picom -b --config ~/.config/bspwm/picom.conf --backend xrender --no-use-damage
 else
 	picom -b --config ~/.config/bspwm/picom.conf
 fi
