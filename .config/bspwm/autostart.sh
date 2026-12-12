@@ -25,8 +25,10 @@ $HOME/.config/polybar/launch.sh &
 #feh --bg-scale ~/.config/bspwm/wall.png &
 # Restore the wallpaper the user last set (feh and the TWM Wallpaper Changer
 # save it in ~/.fehbg); fall back to the HefftorLinux default.
-if [ -x "$HOME/.fehbg" ]; then
-  "$HOME/.fehbg" &
+# A broken ~/.fehbg (empty or zero-filled after a crash) leaves a black
+# desktop, so only trust it when it is a script that calls feh.
+if [ -x "$HOME/.fehbg" ] && grep -q 'feh' "$HOME/.fehbg" 2>/dev/null && "$HOME/.fehbg"; then
+  :
 else
   feh --bg-fill /usr/share/backgrounds/hefftorlinux_4k/stary-night.jpg &
 fi
