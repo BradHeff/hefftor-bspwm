@@ -77,6 +77,9 @@ bspc rule -a Oblogout state=floating
 bspc rule -a Xfce4-terminal state=floating
 
 
+# The GTK 4 HefftorLinux apps use their app id as the X window class.
+bspc rule -a com.hefftorlinux.Welcome state=floating center=on
+bspc rule -a com.hefftorlinux.SkelGui state=floating center=on
 bspc rule -a Hefftor-welcome-app.py state=floating
 bspc rule -a Hefftor_welcome_app state=floating
 
