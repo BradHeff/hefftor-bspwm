@@ -104,7 +104,7 @@ super + m
 
 #scratchpad
 super + d
-    id=$(cat /tmp/scratchid);bspc node $id --flag hidden;bspc node -f $id
+    ~/.config/bspwm/scripts/scratchpad-toggle
     
 #urxvt
 super + Return
