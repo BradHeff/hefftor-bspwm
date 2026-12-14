@@ -1,0 +1,45 @@
+#!/bin/sh
+# Show, focus or hide the scratchpad terminal (super + d).
+#
+# The scratchpad is found by its X instance name "Scratchpad", so this can
+# never act on another window. If it isn't running, it is started.
+
+instance=Scratchpad
+
+find_scratchpad() {
+	for node in $(bspc query -N -n .window); do
+		if bspc query -T -n "$node" | grep -q "\"instanceName\":\"$instance\""; then
+			echo "$node"
+			return 0
+		fi
+	done
+	return 1
+}
+
+id=$(find_scratchpad)
+
+if [ -z "$id" ]; then
+	# The bspwmrc rule makes it sticky, floating and hidden on start.
+	urxvt -name "$instance" -e "$HOME/.local/bin/scratch" &
+	i=0
+	while [ -z "$id" ] && [ "$i" -lt 30 ]; do
+		sleep 0.1
+		id=$(find_scratchpad)
+		i=$((i + 1))
+	done
+	[ -n "$id" ] || exit 1
+fi
+
+focused=$(bspc query -N -n focused 2>/dev/null)
+
+if bspc query -N -n "$id.hidden" >/dev/null 2>&1 || [ "$id" != "$focused" ]; then
+	bspc node "$id" --flag hidden=off
+	# With focus_follows_pointer on, the window under the mouse would take
+	# focus straight back, so move the pointer onto the scratchpad as well.
+	pff=$(bspc config pointer_follows_focus)
+	bspc config pointer_follows_focus true
+	bspc node "$id" --focus
+	bspc config pointer_follows_focus "$pff"
+else
+	bspc node "$id" --flag hidden=on
+fi
