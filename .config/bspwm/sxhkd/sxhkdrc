@@ -291,23 +291,23 @@ alt + F3
 
 #Wallpaper trash
 alt + shift + t
-    variety -t && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && pkill -USR1 -x polybar &
+    variety -t && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && xrdb -merge $HOME/.cache/wal/colors.Xresources && pkill -USR1 -x polybar &
 
 #Wallpaper next
 alt + shift + n
-    variety -n && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && pkill -USR1 -x polybar &
+    variety -n && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && xrdb -merge $HOME/.cache/wal/colors.Xresources && pkill -USR1 -x polybar &
 
 #Wallpaper previous
 alt + shift + p
-    variety -p && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && pkill -USR1 -x polybar &
+    variety -p && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && xrdb -merge $HOME/.cache/wal/colors.Xresources && pkill -USR1 -x polybar &
 
 #Wallpaper favorite
 alt + shift + f
-    variety -f && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && pkill -USR1 -x polybar &
+    variety -f && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && xrdb -merge $HOME/.cache/wal/colors.Xresources && pkill -USR1 -x polybar &
 
 #Wallpaper update
 alt + shift + u
-    wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && pkill -USR1 -x polybar &
+    wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && xrdb -merge $HOME/.cache/wal/colors.Xresources && pkill -USR1 -x polybar &
 
 #################################################################
 # CONTROL + SHIFT KEYS
