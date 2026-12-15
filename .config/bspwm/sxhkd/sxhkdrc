@@ -291,23 +291,23 @@ alt + F3
 
 #Wallpaper trash
 alt + shift + t
-    variety -t && wal -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt)&
+    variety -t && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && pkill -USR1 -x polybar &
 
 #Wallpaper next
 alt + shift + n
-    variety -n && wal -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt)&
+    variety -n && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && pkill -USR1 -x polybar &
 
 #Wallpaper previous
 alt + shift + p
-    variety -p && wal -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt)&
+    variety -p && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && pkill -USR1 -x polybar &
 
 #Wallpaper favorite
 alt + shift + f
-    variety -f && wal -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt)&
+    variety -f && wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && pkill -USR1 -x polybar &
 
 #Wallpaper update
 alt + shift + u
-    wal -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt)&
+    wal -e -i $(cat $HOME/.config/variety/wallpaper/wallpaper.jpg.txt) && pkill -USR1 -x polybar &
 
 #################################################################
 # CONTROL + SHIFT KEYS
