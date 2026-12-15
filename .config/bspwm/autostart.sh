@@ -34,7 +34,7 @@ else
 fi
 #feh --randomize --bg-fill ~/Képek/*
 #feh --randomize --bg-fill ~/Dropbox/Apps/Desktoppr/*
-command -v wal >/dev/null && wal -nRa 90 &
+command -v wal >/dev/null && wal -nRe -a 90 &  # -e: pywal16 would run "bspc wm -r" and loop autostart
 
 xsetroot -cursor_name left_ptr &
 run sxhkd -c ~/.config/bspwm/sxhkd/sxhkdrc &
