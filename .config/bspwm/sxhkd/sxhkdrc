@@ -58,16 +58,28 @@ super + F12
 # SUPER + ... KEYS
 #################################################################
 
-#VS Code (optional)
+#File manager (Thunar)
 super + e
+    thunar
+
+#VS Code (optional)
+super + shift + e
     ~/.config/bspwm/scripts/run-or-notify code code
 
 #Browser
 super + w
     [ -n "$BROWSER" ] && $BROWSER || firefox
 
-#Conky-toggle
+#Screenshot, screen recording and audio recording menu
 super + c
+    hefftor-capture-menu
+
+#Clipboard history (greenclip)
+super + z
+    rofi -modi "clipboard:greenclip print" -show clipboard
+
+#Conky-toggle
+super + shift + c
     ~/.config/bspwm/scripts/conky-toggle
 
 #Htop

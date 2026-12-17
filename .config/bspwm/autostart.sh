@@ -38,6 +38,8 @@ command -v wal >/dev/null && wal -nRe -a 90 &  # -e: pywal16 would run "bspc wm 
 
 xsetroot -cursor_name left_ptr &
 run sxhkd -c ~/.config/bspwm/sxhkd/sxhkdrc &
+# Clipboard history for Super + Z
+command -v greenclip >/dev/null && run greenclip daemon &
 [ -f $HOME/.config/autostart/hefftor-welcome-app.desktop ] && dex $HOME/.config/autostart/hefftor-welcome-app.desktop
 
 run conky -c ~/.conkyrc &
